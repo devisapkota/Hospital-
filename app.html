@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>  
+     <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+      <div id="header"></div>
+      <div id="hero"></div>
+      <div id="appointment"></div>
+      <div id="departments"></div>
+      <div id="doctors"></div>
+      <div id="timing"></div>
+      <div id="emergency"></div>
+      <div id="testimonial"></div>
+      <div id="services"></div>
+      <div id="news"></div>
+      <div id="footer"></div>
+      <script src="assets/js/components-loader.js"></script>
+  
+<script>
+    const track = document.getElementById("testimonialTrack");
+    const dots = document.querySelectorAll(".slider-dot");
+
+    let currentSlide = 0;
+    const totalSlides = dots.length;
+
+    function goToSlide(index) {
+        currentSlide = index;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        
+        dots.forEach(dot => dot.classList.remove("active"));
+        dots[index].classList.add("active");
+    }
+
+    // Dot click event
+    dots.forEach(dot => {
+        dot.addEventListener("click", () => {
+            let index = parseInt(dot.getAttribute("data-slide"));
+            goToSlide(index);
+        });
+    });
+
+    // Auto slide every 4 seconds
+    setInterval(() => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        goToSlide(currentSlide);
+    }, 4000);
+</script>
+
+      <!-- <script scr="assets/js/test.js"></script> -->
+       <!-- <link rel="stylesheet" href="assets/css/style.css"> -->
+</body>
+</html>
